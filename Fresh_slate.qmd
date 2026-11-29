@@ -30,6 +30,21 @@ library(widyr)
 library(ggrepel)
 ```
 
+## Parsing Data
+
+```{r}
+## Organizing data ##
+pdf_files <- c(
+  Fitzgerald = "fitzgerald_odyssey.pdf",
+  Fagles     = "fagles_odyssey.pdf",
+  Wilson     = "wilson_odyssey.pdf"
+)
+```
+
+```{r}
+
+```
+
 You can add options to executable code like this
 
 ```{r}
