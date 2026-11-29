@@ -30,7 +30,7 @@ library(widyr)
 library(ggrepel)
 ```
 
-## Parsing Data
+## Reading in the data
 
 ```{r}
 ## Organizing data ##
@@ -42,7 +42,83 @@ pdf_files <- c(
 ```
 
 ```{r}
+# Page ranges of the actual poem (skip introductions, maps, glossaries,
+# notes, etc.). Open each PDF and find the first and last pages of Book 1
+# and Book 24. Use NA to keep from the start / to the end.
+page_ranges <- list(
+  Fitzgerald = c(start = 1, end = 322),
+  Fagles     = c(start = 2, end = NA),
+  Wilson     = c(start = 101, end = 497)
+)
 
+translator_colors <- c(Fitzgerald = "#1b9e77", Fagles = "#d95f02", Wilson = "#7570b3")
+```
+
+## Parsing the data
+
+```{r}
+check_ranges <- function(pdf_files, page_ranges, n_chars = 300) {
+  for (name in names(pdf_files)) {
+    pages <- pdf_text(pdf_files[[name]])
+    s <- page_ranges[[name]][["start"]]
+    e <- page_ranges[[name]][["end"]]
+    if (is.na(s)) s <- 1
+    if (is.na(e)) e <- length(pages)
+    
+    cat("\n=====", name, "| total pages in PDF:", length(pages),
+        "| range:", s, "-", e, "=====\n")
+    cat("--- START (page", s, ") ---\n")
+    cat(substr(str_squish(pages[s]), 1, n_chars), "\n")
+    cat("--- END (page", e, ") -
+        --\n")
+    last <- str_squish(pages[e])
+    cat(substr(last, max(1, nchar(last) - n_chars), nchar(last)), "\n")
+  }
+}
+
+check_ranges(pdf_files, page_ranges)
+```
+
+```{r}
+read_translation <- function(path, translator, start = NA, end = NA) {
+  pages <- pdf_text(path)
+  n <- length(pages)
+  s <- ifelse(is.na(start), 1, start)
+  e <- ifelse(is.na(end), n, end)
+  pages <- pages[s:e]
+  
+  # One row per line of text
+  tibble(translator = translator,
+         page = seq(s, e),
+         text = pages) |>
+    mutate(text = str_split(text, "\n")) |>
+    unnest(text)
+}
+
+raw_lines <- imap_dfr(pdf_files, function(path, name) {
+  read_translation(path, name,
+                   start = page_ranges[[name]][["start"]],
+                   end   = page_ranges[[name]][["end"]])
+})
+```
+
+```{r}
+raw_lines |> group_by(translator) |>
+  summarise(lines = n(), characters = sum(nchar(text)))
+```
+
+## Pulling the text from each translation
+
+```{r}
+raw_lines |> filter(translator == "Fagles") |> slice(1:60) |> pull(text)
+```
+
+```{r}
+raw_lines |> filter(translator == "Fitzgerald") |> slice(1:60) |> pull(text)
+```
+
+```{r}
+raw_lines |> filter(translator == "Wilson") |> slice(1:60) |> pull(text)
 ```
 
 You can add options to executable code like this
