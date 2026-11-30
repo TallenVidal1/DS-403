@@ -993,11 +993,11 @@ p4 <- ggplot() +
   theme(plot.title = element_text(face = "bold", size = 16, hjust = 0.5),
         plot.subtitle = element_text(size = 10, hjust = 0.5, color = "grey30"),
         legend.position = "bottom",
-        plot.background = element_rect(fill = "white", colour = NA))
+        plot.background = element_rect(fill = NA, colour = NA))
 
 print(p4)
 #ggsave(paste0("odysseus_radial_tree_", chosen, ".png"), p4,
-#       width = 14, height = 14, dpi = 200, bg = "white")
+#       width = 14, height = 14, dpi = 200, bg = "transparent")
 ```
 
 ```{r}
@@ -1153,11 +1153,11 @@ p5 <- ggplot() +
   theme(plot.title = element_text(face = "bold", size = 16, hjust = 0.5),
         plot.subtitle = element_text(size = 10, hjust = 0.5, color = "grey30"),
         legend.position = "bottom",
-        plot.background = element_rect(fill = "white", colour = NA))
+        plot.background = element_rect(fill = NA, colour = NA))
 
 print(p5)
-#ggsave(paste0("odysseus_radial_tree_", chosen, ".png"), p4,
-#       width = 14, height = 14, dpi = 200, bg = "white")
+#ggsave(paste0("odysseus_radial_tree_", chosen, ".png"), p5,
+#       width = 14, height = 14, dpi = 200, bg = "transparent")
 ```
 
 ```{r}
@@ -1312,7 +1312,10 @@ p6 <- ggplot() +
   theme(plot.title = element_text(face = "bold", size = 16, hjust = 0.5),
         plot.subtitle = element_text(size = 10, hjust = 0.5, color = "grey30"),
         legend.position = "bottom",
-        plot.background = element_rect(fill = "white", colour = NA))
+        plot.background = element_rect(fill = NA, colour = NA))
 
 print(p6)
+
+#ggsave(paste0("odysseus_radial_tree_", chosen, ".png"), p6,
+#       width = 14, height = 14, dpi = 200, bg = "transparent")
 ```
