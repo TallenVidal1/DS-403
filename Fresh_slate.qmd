@@ -1316,6 +1316,6 @@ p6 <- ggplot() +
 
 print(p6)
 
-#ggsave(paste0("odysseus_radial_tree_", chosen, ".png"), p6,
-#       width = 14, height = 14, dpi = 200, bg = "transparent")
+ggsave(paste0("odysseus_radial_tree_2_", chosen, ".png"), p6,
+       width = 14, height = 14, dpi = 200, bg = "transparent")
 ```
