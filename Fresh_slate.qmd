@@ -996,8 +996,8 @@ p4 <- ggplot() +
         plot.background = element_rect(fill = NA, colour = NA))
 
 print(p4)
-#ggsave(paste0("odysseus_radial_tree_", chosen, ".png"), p4,
-#       width = 14, height = 14, dpi = 200, bg = "transparent")
+ggsave(paste0("odysseus_radial_tree_2", chosen, ".png"), p4,
+       width = 14, height = 14, dpi = 200, bg = "transparent")
 ```
 
 ```{r}
@@ -1156,8 +1156,8 @@ p5 <- ggplot() +
         plot.background = element_rect(fill = NA, colour = NA))
 
 print(p5)
-#ggsave(paste0("odysseus_radial_tree_", chosen, ".png"), p5,
-#       width = 14, height = 14, dpi = 200, bg = "transparent")
+ggsave(paste0("odysseus_radial_tree_2", chosen, ".png"), p5,
+       width = 14, height = 14, dpi = 200, bg = "transparent")
 ```
 
 ```{r}
