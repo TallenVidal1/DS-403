@@ -857,7 +857,7 @@ stopifnot(exists("odyssey_lines"), chosen %in% odyssey_lines$translator)
 
 trait_levels <- c("Cunning & Strategy", "Renown & Pride", "Home & Family Loyalty", "Endurance & Suffering", "Command & Combat")
 
-trait_colors <- c("Cunning & Strategy" = "#FF5633", "Renown & Pride" = "#E32B21", "Home & Family Loyalty" = "#622D4C", "Endurance & Suffering" = "#004411", "Command & Combat" = "#01515A")
+trait_colors <- c("Cunning & Strategy" = "#030928", "Renown & Pride" = "#463100", "Home & Family Loyalty" = "#622D4C", "Endurance & Suffering" = "#220001", "Command & Combat" = "#01515A")
 
 # ---- Fagles ----
 trait_words_Fagles <- list(
