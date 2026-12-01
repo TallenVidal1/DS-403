@@ -981,7 +981,7 @@ p4 <- ggplot() +
   geom_label(data = trait_nodes,
              aes(x, y, label = trait, color = trait),
              fontface = "bold", size = 3.5, fill = "white", show.legend = FALSE) +
-  annotate("label", x = 0, y = 0, label = "Odysseus",
+  annotate("label", x = 0, y = 0, label = "Fagles",
            fontface = "bold", size = 4.5, fill = "white", color = "black") +
   scale_color_manual(values = trait_colors, guide = "none") +
   scale_fill_manual(values  = trait_colors, guide = "none") +
@@ -1140,7 +1140,7 @@ p5 <- ggplot() +
   geom_label(data = trait_nodes,
              aes(x, y, label = trait, color = trait),
              fontface = "bold", size = 3.5, fill = "white", show.legend = FALSE) +
-  annotate("label", x = 0, y = 0, label = "Odysseus",
+  annotate("label", x = 0, y = 0, label = "Fitzgerald",
            fontface = "bold", size = 4.5, fill = "white", color = "black") +
   scale_color_manual(values = trait_colors, guide = "none") +
   scale_fill_manual(values  = trait_colors, guide = "none") +
@@ -1299,7 +1299,7 @@ p6 <- ggplot() +
   geom_label(data = trait_nodes,
              aes(x, y, label = trait, color = trait),
              fontface = "bold", size = 3.5, fill = "white", show.legend = FALSE) +
-  annotate("label", x = 0, y = 0, label = "Odysseus",
+  annotate("label", x = 0, y = 0, label = "Wilson",
            fontface = "bold", size = 4.5, fill = "white", color = "black") +
   scale_color_manual(values = trait_colors, guide = "none") +
   scale_fill_manual(values  = trait_colors, guide = "none") +
