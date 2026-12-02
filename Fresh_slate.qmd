@@ -1157,7 +1157,7 @@ p5 <- ggplot() +
              aes(x, y, label = trait, color = trait),
              fontface = "bold", size = 5.5, fill = "white", show.legend = FALSE) +
   annotate("label", x = 0, y = 0, label = "Fitzgerald",
-           fontface = "bold", size = 6.5, fill = "white", color = "black") +
+           fontface = "bold", size = 6.0, fill = "white", color = "black") +
   scale_color_manual(values = trait_colors, guide = "none") +
   scale_fill_manual(values  = trait_colors, guide = "none") +
   scale_radius(range = font_range, name = "Mentions near\nOdysseus") +
