@@ -1020,10 +1020,10 @@ window        <- 8          # words on each side of "Odysseus" to look at
 max_per_trait <- 5          # most words drawn per trait
 aliases       <- c("odysseus", "ulysses")
 
-leaf_r  <- 2.2   # word/dot ring radius (was 3). Try 1.9-2.6
-cat_r   <- 1.3   # trait-label radius (was 1.5)
-lw_trunk  <- 3.0 # center -> trait label
-lw_branch <- 2.5 # trait label -> word dot
+leaf_r  <- 2.0   # word/dot ring radius (was 3). Try 1.9-2.6
+cat_r   <- 1.0   # trait-label radius (was 1.5)
+lw_trunk  <- 4.0 # center -> trait label
+lw_branch <- 3.5 # trait label -> word dot
 
 if (!exists("odyssey_lines") && file.exists("odyssey_lines.rds")) {
   odyssey_lines <- readRDS("odyssey_lines.rds")
@@ -1155,9 +1155,9 @@ p5 <- ggplot() +
   # trait labels and center
   geom_label(data = trait_nodes,
              aes(x, y, label = trait, color = trait),
-             fontface = "bold", size = 3.5, fill = "white", show.legend = FALSE) +
+             fontface = "bold", size = 5.5, fill = "white", show.legend = FALSE) +
   annotate("label", x = 0, y = 0, label = "Fitzgerald",
-           fontface = "bold", size = 4.5, fill = "white", color = "black") +
+           fontface = "bold", size = 6.5, fill = "white", color = "black") +
   scale_color_manual(values = trait_colors, guide = "none") +
   scale_fill_manual(values  = trait_colors, guide = "none") +
   scale_radius(range = font_range, name = "Mentions near\nOdysseus") +
@@ -1185,10 +1185,10 @@ window        <- 8          # words on each side of "Odysseus" to look at
 max_per_trait <- 5          # most words drawn per trait
 aliases       <- c("odysseus", "ulysses")
 
-leaf_r  <- 2.2   # word/dot ring radius (was 3). Try 1.9-2.6
-cat_r   <- 1.3   # trait-label radius (was 1.5)
-lw_trunk  <- 3.0 # center -> trait label
-lw_branch <- 2.5 # trait label -> word dot
+leaf_r  <- 2.0   # word/dot ring radius (was 3). Try 1.9-2.6
+cat_r   <- 1.0   # trait-label radius (was 1.5)
+lw_trunk  <- 4.0 # center -> trait label
+lw_branch <- 3.5 # trait label -> word dot
 
 if (!exists("odyssey_lines") && file.exists("odyssey_lines.rds")) {
   odyssey_lines <- readRDS("odyssey_lines.rds")
@@ -1321,9 +1321,9 @@ p6 <- ggplot() +
   # trait labels and center
   geom_label(data = trait_nodes,
              aes(x, y, label = trait, color = trait),
-             fontface = "bold", size = 3.5, fill = "white", show.legend = FALSE) +
+             fontface = "bold", size = 5.5, fill = "white", show.legend = FALSE) +
   annotate("label", x = 0, y = 0, label = "Wilson",
-           fontface = "bold", size = 4.5, fill = "white", color = "black") +
+           fontface = "bold", size = 6.5, fill = "white", color = "black") +
   scale_color_manual(values = trait_colors, guide = "none") +
   scale_fill_manual(values  = trait_colors, guide = "none") +
   scale_radius(range = font_range, name = "Mentions near\nOdysseus") +
