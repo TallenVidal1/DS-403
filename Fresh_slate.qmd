@@ -776,12 +776,11 @@ trait_nodes <- leaf_tbl |>
   mutate(x = cat_r * cos(angle), y = cat_r * sin(angle))
 
 edges <- bind_rows(
-  trait_nodes |> transmute(trait, x0 = 0, y0 = 0, x1 = x, y1 = y),
+  trait_nodes |> transmute(trait, x0 = 0, y0 = 0, x1 = x, y1 = y, lw = lw_trunk),
   leaf_tbl |>
     left_join(trait_nodes |> select(trait, tx = x, ty = y), by = "trait") |>
-    transmute(trait, x0 = tx, y0 = ty, x1 = x, y1 = y)
+    transmute(trait, x0 = tx, y0 = ty, x1 = x, y1 = y, lw = lw_branch)
 )
-
 # ---- 4a. Sizes: one rule drives both the dot and the word -------------------
 font_range <- c(3, 10)         # smallest / largest word size
 dot_range  <- c(0.035, 0.15)   # smallest / largest dot RADIUS (in plot units)
@@ -812,8 +811,8 @@ dots <- leaf_tbl |>
 p3 <- ggplot() +
   # tree branches
   geom_segment(data = edges,
-               aes(x = x0, y = y0, xend = x1, yend = y1, color = trait),
-               linewidth = 0.6, alpha = 0.7) +
+               aes(x = x0, y = y0, xend = x1, yend = y1, color = trait, linewidth = lw),
+               lineend = "round") +
   # dots: radius proportional to mentions
   geom_polygon(data = dots, aes(px, py, group = id, fill = trait), color = NA) +
   # words: font size proportional to mentions
@@ -831,6 +830,7 @@ p3 <- ggplot() +
   scale_radius(range = font_range, name = "Mentions near\nOdysseus") +
   scale_x_continuous(expand = expansion(mult = 0.35)) +
   scale_y_continuous(expand = expansion(mult = 0.35)) +
+  scale_linewidth_identity() +
   coord_fixed() +
   labs(title = paste("How the", chosen, "Translation Describes Odysseus"),
        subtitle = paste0("Trait words found within ", window,
@@ -842,8 +842,8 @@ p3 <- ggplot() +
         plot.background = element_rect(fill = "white", colour = NA))
 
 print(p3)
-#ggsave(paste0("odysseus_radial_tree_", chosen, ".png"), p3,
-#       width = 14, height = 14, dpi = 200, bg = "white")
+ggsave(paste0("odysseus_radial_tree_", chosen, ".png"), p3,
+       width = 11, height = 11, units = "in", dpi = 300, bg = "transparent")
 ```
 
 ## Different Lists per translation:
@@ -854,6 +854,11 @@ chosen        <- "Fagles"   # "Fitzgerald", "Fagles", or "Wilson"
 window        <- 8          # words on each side of "Odysseus" to look at
 max_per_trait <- 5          # most words drawn per trait
 aliases       <- c("odysseus", "ulysses")
+
+leaf_r  <- 2.2   # word/dot ring radius (was 3). Try 1.9-2.6
+cat_r   <- 1.0   # trait-label radius (was 1.5)
+lw_trunk  <- 2.2 # center -> trait label
+lw_branch <- 1.5 # trait label -> word dot
 
 if (!exists("odyssey_lines") && file.exists("odyssey_lines.rds")) {
   odyssey_lines <- readRDS("odyssey_lines.rds")
@@ -924,24 +929,24 @@ gap      <- 1.5                               # empty space between trait sector
 leaf_tbl <- leaf_tbl |>
   mutate(slot  = row_number() + (match(as.character(trait), traits_present) - 1) * gap,
          angle = 2 * pi * slot / (n_leaves + length(traits_present) * gap),
-         x = 3 * cos(angle),
-         y = 3 * sin(angle),
+         x = leaf_r * cos(angle),
+         y = leaf_r * sin(angle),
          flip       = cos(angle) < 0,                         # keep text upright
          text_angle = angle * 180 / pi + if_else(flip, 180, 0),
          text_hjust = if_else(flip, 1, 0),
-         lx = 3.15 * cos(angle),
-         ly = 3.15 * sin(angle))
+         lx = (leaf_r + 0.15) * cos(angle),
+         ly = (leaf_r + 0.15) * sin(angle))
 
 trait_nodes <- leaf_tbl |>
   group_by(trait) |>
   summarise(angle = mean(angle), .groups = "drop") |>
-  mutate(x = 1.5 * cos(angle), y = 1.5 * sin(angle))
+  mutate(x = cat_r * cos(angle), y = cat_r * sin(angle))
 
 edges <- bind_rows(
-  trait_nodes |> transmute(trait, x0 = 0, y0 = 0, x1 = x, y1 = y),
+  trait_nodes |> transmute(trait, x0 = 0, y0 = 0, x1 = x, y1 = y, lw = lw_trunk),
   leaf_tbl |>
     left_join(trait_nodes |> select(trait, tx = x, ty = y), by = "trait") |>
-    transmute(trait, x0 = tx, y0 = ty, x1 = x, y1 = y)
+    transmute(trait, x0 = tx, y0 = ty, x1 = x, y1 = y, lw = lw_branch)
 )
 
 # ---- 4a. Sizes: one rule drives both the dot and the word -------------------
@@ -954,8 +959,8 @@ leaf_tbl <- leaf_tbl |>
          dot_r = dot_range[1] + rel * (dot_range[2] - dot_range[1]),
          # words now start just past the EDGE of their own dot, so a big dot
          # pushes its word further out instead of covering it
-         lx = (3 + dot_r + text_pad) * cos(angle),
-         ly = (3 + dot_r + text_pad) * sin(angle))
+         lx = (leaf_r + dot_r + text_pad) * cos(angle),
+         ly = (leaf_r + dot_r + text_pad) * sin(angle))
 
 # Dots are drawn as circles in plot units (not points in millimetres), so the
 # spacing between a dot and its word stays correct at any window size.
@@ -974,8 +979,8 @@ dots <- leaf_tbl |>
 p4 <- ggplot() +
   # tree branches
   geom_segment(data = edges,
-               aes(x = x0, y = y0, xend = x1, yend = y1, color = trait),
-               linewidth = 1.0, alpha = 1.0) +
+               aes(x = x0, y = y0, xend = x1, yend = y1, color = trait, linewidth = lw),
+               lineend = "round") +
   # dots: radius proportional to mentions
   geom_polygon(data = dots, aes(px, py, group = id, fill = trait), color = NA) +
   # words: font size proportional to mentions
@@ -994,6 +999,7 @@ p4 <- ggplot() +
   scale_x_continuous(expand = expansion(mult = 0.35)) +
   scale_y_continuous(expand = expansion(mult = 0.35)) +
   coord_fixed() +
+  scale_linewidth_identity() +
   labs(title = paste("How the", chosen, "Translation Describes Odysseus"),
        subtitle = paste0("Trait words found within ", window,
                          " words of his name; bigger word and dot = more mentions")) +
