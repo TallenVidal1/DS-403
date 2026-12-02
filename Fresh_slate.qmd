@@ -688,6 +688,11 @@ window        <- 8          # words on each side of "Odysseus" to look at
 max_per_trait <- 5          # most words drawn per trait
 aliases       <- c("odysseus", "ulysses")
 
+leaf_r  <- 2.2   # word/dot ring radius (was 3). Try 1.9-2.6
+cat_r   <- 1.0   # trait-label radius (was 1.5)
+lw_trunk  <- 2.2 # center -> trait label
+lw_branch <- 1.5 # trait label -> word dot
+
 if (!exists("odyssey_lines") && file.exists("odyssey_lines.rds")) {
   odyssey_lines <- readRDS("odyssey_lines.rds")
 }
@@ -757,8 +762,8 @@ gap      <- 1.5                               # empty space between trait sector
 leaf_tbl <- leaf_tbl |>
   mutate(slot  = row_number() + (match(as.character(trait), traits_present) - 1) * gap,
          angle = 2 * pi * slot / (n_leaves + length(traits_present) * gap),
-         x = 3 * cos(angle),
-         y = 3 * sin(angle),
+         x = leaf_r * cos(angle),
+         y = leaf_r * sin(angle),
          flip       = cos(angle) < 0,                         # keep text upright
          text_angle = angle * 180 / pi + if_else(flip, 180, 0),
          text_hjust = if_else(flip, 1, 0),
@@ -768,7 +773,7 @@ leaf_tbl <- leaf_tbl |>
 trait_nodes <- leaf_tbl |>
   group_by(trait) |>
   summarise(angle = mean(angle), .groups = "drop") |>
-  mutate(x = 1.5 * cos(angle), y = 1.5 * sin(angle))
+  mutate(x = cat_r * cos(angle), y = cat_r * sin(angle))
 
 edges <- bind_rows(
   trait_nodes |> transmute(trait, x0 = 0, y0 = 0, x1 = x, y1 = y),
@@ -787,8 +792,8 @@ leaf_tbl <- leaf_tbl |>
          dot_r = dot_range[1] + rel * (dot_range[2] - dot_range[1]),
          # words now start just past the EDGE of their own dot, so a big dot
          # pushes its word further out instead of covering it
-         lx = (3 + dot_r + text_pad) * cos(angle),
-         ly = (3 + dot_r + text_pad) * sin(angle))
+         lx = (leaf_r + dot_r + text_pad) * cos(angle),
+         ly = (leaf_r + dot_r + text_pad) * sin(angle))
 
 # Dots are drawn as circles in plot units (not points in millimetres), so the
 # spacing between a dot and its word stays correct at any window size.
@@ -970,7 +975,7 @@ p4 <- ggplot() +
   # tree branches
   geom_segment(data = edges,
                aes(x = x0, y = y0, xend = x1, yend = y1, color = trait),
-               linewidth = 0.6, alpha = 0.7) +
+               linewidth = 1.0, alpha = 1.0) +
   # dots: radius proportional to mentions
   geom_polygon(data = dots, aes(px, py, group = id, fill = trait), color = NA) +
   # words: font size proportional to mentions
@@ -1000,7 +1005,7 @@ p4 <- ggplot() +
 
 print(p4)
 ggsave(paste0("odysseus_radial_tree_2", chosen, ".png"), p4,
-       width = 14, height = 14, dpi = 200, bg = "transparent")
+       width = 14, height = 14, units = "in", dpi = 300, bg = "transparent")
 ```
 
 ```{r}
